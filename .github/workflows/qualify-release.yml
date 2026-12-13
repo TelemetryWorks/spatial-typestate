@@ -87,13 +87,13 @@ jobs:
           cargo +1.99.0 package --locked --no-verify --jobs 2
           cmp "target/verified-crate/spatial-typestate-$RELEASE_VERSION.crate" "target/package/spatial-typestate-$RELEASE_VERSION.crate"
       - name: Root dependency policy
-        uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
         with:
           manifest-path: Cargo.toml
           rust-version: '1.99.0'
           arguments: --all-features --locked --config .github/deny.toml
       - name: Native dependency policy
-        uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
         with:
           manifest-path: python/native/Cargo.toml
           rust-version: '1.99.0'
